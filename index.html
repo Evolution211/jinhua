@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>光荣进化</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#8B5CF6',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .link-card {
+                @apply relative bg-white rounded-xl shadow-lg p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 overflow-hidden;
+            }
+            .link-card::before {
+                @apply absolute inset-0 bg-gradient-to-r opacity-0 transition-opacity duration-300;
+                content: '';
+            }
+            .link-card:hover::before {
+                @apply opacity-10;
+            }
+            .icon-wrapper {
+                @apply w-16 h-16 rounded-full flex items-center justify-center mb-6 text-2xl text-white;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-light to-gray-100 min-h-screen font-sans text-dark">
+    <!-- 页面容器 -->
+    <div class="container mx-auto px-4 py-16 max-w-6xl">
+        <!-- 页面标题 -->
+        <header class="text-center mb-16">
+            <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-dark mb-4 tracking-tight">
+                光荣进化
+            </h1>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                请从以下选项中选择您需要访问的链接，快速导航至目标页面
+            </p>
+        </header>
+        
+        <!-- 链接卡片容器 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- 下单网址 -->
+            <a href="8pwo64g.lpx6.com" target="_blank" class="link-card group" style="--tw-shadow-color: rgba(59, 130, 246, 0.15);">
+                <div class="icon-wrapper bg-primary">
+                    <i class="fa fa-link"></i>
+                </div>
+                <h2 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors">下单网址</h2>
+                <p class="text-gray-600">点击访问下单网址页面，获取更多详细信息和内容。</p>
+                <div class="mt-6 inline-flex items-center text-primary font-medium">
+                    前往页面
+                    <i class="fa fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                </div>
+                <div class="link-card::before" style="background-image: linear-gradient(to right, #3B82F6, #93C5FD);"></div>
+            </a>
+            
+            <!-- 备用网址 -->
+            <a href="steven01.6iee.com" target="_blank" class="link-card group" style="--tw-shadow-color: rgba(16, 185, 129, 0.15);">
+                <div class="icon-wrapper bg-secondary">
+                    <i class="fa fa-globe"></i>
+                </div>
+                <h2 class="text-xl font-bold mb-3 group-hover:text-secondary transition-colors">备用网址</h2>
+                <p class="text-gray-600">点击访问备用网址页面，探索更多实用工具和功能。</p>
+                <div class="mt-6 inline-flex items-center text-secondary font-medium">
+                    前往页面
+                    <i class="fa fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                </div>
+                <div class="link-card::before" style="background-image: linear-gradient(to right, #10B981, #A7F3D0);"></div>
+            </a>
+            
+            <!-- 白鲨下载地址 -->
+            <a href="https://wwjr.lanzouw.com/b011ld465i" target="_blank" class="link-card group" style="--tw-shadow-color: rgba(139, 92, 246, 0.15);">
+                <div class="icon-wrapper bg-accent">
+                    <i class="fa fa-external-link"></i>
+                </div>
+                <h2 class="text-xl font-bold mb-3 group-hover:text-accent transition-colors">白鲨下载地址</h2>
+                <p class="text-gray-600">点击访问白鲨下载地址页面，查看最新动态和更新内容。</p>
+                <div class="mt-6 inline-flex items-center text-accent font-medium">
+                    前往页面
+                    <i class="fa fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                </div>
+                <div class="link-card::before" style="background-image: linear-gradient(to right, #8B5CF6, #C4B5FD);"></div>
+            </a>
+        </div>
+        
+        <!-- 页脚 -->
+        <footer class="mt-20 text-center text-gray-500 text-sm">
+            <p>© 2023 链接选择中心 | 设计与开发</p>
+        </footer>
+    </div>
+    
+    <!-- 简单的交互脚本 -->
+    <script>
+        // 添加页面加载动画
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.link-card');
+            
+            // 为每个卡片添加交错显示效果
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 + index * 150);
+            });
+        });
+    </script>
+</body>
+</html>
